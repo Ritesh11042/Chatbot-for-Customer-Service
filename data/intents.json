@@ -1,0 +1,384 @@
+{
+  "company_name": "ShopEase",
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "is anyone there",
+        "hi there",
+        "hello support",
+        "greetings",
+        "hey bot",
+        "start chat"
+      ],
+      "regex_rules": [
+        "^(hi|hello|hey|howdy|greetings|good\\s+(morning|afternoon|evening))\\b[!.]*$"
+      ],
+      "keywords": ["hi", "hello", "hey", "greetings"],
+      "responses": [
+        "Hello! Welcome to {company_name} Support. How can I help you today? You can ask about orders, shipping, returns, refunds, payments, or account help.",
+        "Hi there! I'm the {company_name} virtual assistant. What can I assist you with today?"
+      ],
+      "quick_replies": ["Track my order", "Return policy", "Shipping info", "Contact agent"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "have a nice day",
+        "talk to you later",
+        "exit",
+        "quit",
+        "bye bye",
+        "that is all for now",
+        "i am done"
+      ],
+      "regex_rules": [
+        "^(bye|goodbye|see\\s+ya|see\\s+you|farewell|exit|quit)\\b[!.]*$"
+      ],
+      "keywords": ["bye", "goodbye", "farewell"],
+      "responses": [
+        "Goodbye! Thank you for contacting {company_name}. Have a great day!",
+        "Take care! Feel free to reach out anytime you need help with {company_name}."
+      ],
+      "quick_replies": []
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "appreciate it",
+        "thank you so much",
+        "that was helpful",
+        "cheers",
+        "thx",
+        "ty",
+        "grateful for your help"
+      ],
+      "regex_rules": [
+        "^(thanks|thank\\s+you|thx|ty|cheers)\\b"
+      ],
+      "keywords": ["thank", "thanks", "appreciate", "helpful"],
+      "responses": [
+        "You're welcome! Is there anything else I can help you with?",
+        "Happy to help! Let me know if you have any other questions."
+      ],
+      "quick_replies": ["Track my order", "Return policy", "Contact agent"]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order",
+        "track my order",
+        "check order status",
+        "order tracking",
+        "status of my order",
+        "has my package shipped",
+        "when will my order arrive",
+        "track package",
+        "lookup my order",
+        "i want to track order",
+        "where is my package",
+        "delivery status"
+      ],
+      "regex_rules": [
+        "\\b(track|status|where\\s+is)\\b.*\\b(order|package|parcel|shipment|delivery)\\b",
+        "\\bORD[-\\s]?\\d{4,10}\\b"
+      ],
+      "keywords": ["track", "status", "shipment", "parcel", "ord"],
+      "required_entity": "order_id",
+      "responses": [
+        "To check your order status, please share your order ID (for example, `ORD-10245`).",
+        "I can help track that! Please provide your order ID (like `ORD-10245`)."
+      ],
+      "responses_with_entity": [
+        "I found order **{order_id}** (demo lookup): Status is **In Transit** and estimated delivery is within **2-3 business days**. You can also check live updates from your {company_name} Orders page."
+      ],
+      "quick_replies": ["ORD-10245", "Shipping info", "Delayed delivery"]
+    },
+    {
+      "tag": "shipping_info",
+      "patterns": [
+        "what are your shipping options",
+        "how long does shipping take",
+        "shipping cost",
+        "do you offer free shipping",
+        "international shipping",
+        "delivery time",
+        "express delivery",
+        "how much is delivery",
+        "when do you ship orders",
+        "standard shipping duration"
+      ],
+      "regex_rules": [
+        "\\b(shipping|delivery)\\b.*\\b(cost|fee|time|long|free|international|express|overnight|standard|options|days)\\b",
+        "\\b(standard|express|overnight|international|free)\\s+(shipping|delivery)\\b"
+      ],
+      "keywords": ["shipping", "express", "overnight", "international", "postage"],
+      "responses": [
+        "{company_name} offers three shipping options:\n- **Standard (4-6 business days):** Free on orders over $50 (otherwise $4.99)\n- **Express (2-3 business days):** $9.99\n- **Overnight (1 business day):** $19.99\nInternational shipping is available to 40+ countries."
+      ],
+      "quick_replies": ["Track my order", "Delayed delivery", "Return policy"]
+    },
+    {
+      "tag": "delayed_delivery",
+      "patterns": [
+        "my order is late",
+        "package is delayed",
+        "delivery is taking too long",
+        "order never arrived",
+        "missing package",
+        "shipment stuck in transit",
+        "expected delivery date passed",
+        "parcel lost"
+      ],
+      "regex_rules": [
+        "\\b(late|delayed|lost|missing|stuck)\\b.*\\b(order|package|parcel|delivery|shipment)\\b",
+        "\\b(order|package|parcel|delivery|shipment)\\b.*\\b(late|delayed|lost|missing|stuck)\\b"
+      ],
+      "keywords": ["late", "delayed", "missing", "lost", "stuck"],
+      "responses": [
+        "I'm sorry your delivery is delayed. Please share your order ID (e.g., `ORD-10245`) so I can flag it, or check if there is a carrier hold. If your package is more than 5 business days late, we'll offer a replacement or full refund."
+      ],
+      "quick_replies": ["Track my order", "Refund status", "Contact agent"]
+    },
+    {
+      "tag": "returns_policy",
+      "patterns": [
+        "what is your return policy",
+        "how do i return an item",
+        "can i return a product",
+        "want to exchange my item",
+        "return window",
+        "send item back",
+        "free returns",
+        "exchange size",
+        "how many days to return",
+        "return damaged item"
+      ],
+      "regex_rules": [
+        "\\b(return|exchange|send\\s+back)\\b"
+      ],
+      "keywords": ["return", "exchange", "damaged", "defective"],
+      "responses": [
+        "You can return or exchange most items within **30 days** of delivery in unused condition with original packaging:\n1. Open **My Orders** and select the item.\n2. Choose **Return / Exchange** and pick a reason.\n3. Print the prepaid return label and drop off the parcel.\nDamaged or defective items are eligible for free priority replacement."
+      ],
+      "quick_replies": ["Refund status", "Cancel order", "Contact agent"]
+    },
+    {
+      "tag": "refund_status",
+      "patterns": [
+        "where is my refund",
+        "how long do refunds take",
+        "request a refund",
+        "money back",
+        "refund policy",
+        "haven't received my refund",
+        "when will i be refunded",
+        "refund timeline",
+        "get my money back"
+      ],
+      "regex_rules": [
+        "\\b(refund|refunded|money\\s+back|reimburse)\\b"
+      ],
+      "keywords": ["refund", "refunded", "reimburse"],
+      "responses": [
+        "Refunds are processed within **1-2 business days** after we receive your return (or immediately upon cancellation of an unshipped order). Depending on your bank or card issuer, funds appear within **5-7 business days**."
+      ],
+      "responses_with_entity": [
+        "I checked refund info for **{order_id}** (demo lookup): Refunds typically appear within **5-7 business days** after processing. If it has been longer than 7 business days, I can escalate this to a support agent."
+      ],
+      "quick_replies": ["Return policy", "Track my order", "Contact agent"]
+    },
+    {
+      "tag": "cancel_order",
+      "patterns": [
+        "cancel my order",
+        "i want to cancel",
+        "stop my shipment",
+        "cancel purchase",
+        "ordered by mistake",
+        "how do i cancel an order",
+        "change or cancel order",
+        "modify my order"
+      ],
+      "regex_rules": [
+        "\\b(cancel|cancellation|abort)\\b.*\\b(order|purchase|item|shipment)?\\b"
+      ],
+      "keywords": ["cancel", "cancellation", "mistake"],
+      "responses": [
+        "You can cancel an order within **1 hour** of placing it (or before it ships) under **My Orders → Cancel Order**. If it has already shipped, you can refuse delivery or initiate a free return once it arrives."
+      ],
+      "responses_with_entity": [
+        "Got it — for order **{order_id}** (demo lookup), cancellations are only possible before dispatch. If it hasn't shipped yet, open **My Orders → Cancel Order** to stop it immediately with a full refund."
+      ],
+      "quick_replies": ["Return policy", "Refund status", "Contact agent"]
+    },
+    {
+      "tag": "payment_methods",
+      "patterns": [
+        "what payment methods do you accept",
+        "can i pay with paypal",
+        "do you accept credit cards",
+        "upi payment",
+        "cash on delivery",
+        "payment failed",
+        "card declined",
+        "double charged",
+        "billing issue",
+        "invoice receipt"
+      ],
+      "regex_rules": [
+        "\\b(payment|pay|paypal|credit\\s+card|debit\\s+card|upi|billing|invoice|receipt|charged)\\b"
+      ],
+      "keywords": ["payment", "paypal", "card", "upi", "billing", "invoice", "charged"],
+      "responses": [
+        "We accept **Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay, UPI**, and **Cash on Delivery** (select regions).\nIf a payment failed or you were double-charged, pending holds auto-reverse within **3-5 business days**—please share your email or order ID if you need us to investigate."
+      ],
+      "quick_replies": ["Discounts & promo codes", "Refund status", "Contact agent"]
+    },
+    {
+      "tag": "promo_discount",
+      "patterns": [
+        "do you have any discounts",
+        "promo code not working",
+        "coupon code",
+        "student discount",
+        "apply discount",
+        "sale offers",
+        "voucher code",
+        "first order discount"
+      ],
+      "regex_rules": [
+        "\\b(promo|coupon|discount|voucher|sale|offer)\\b"
+      ],
+      "keywords": ["promo", "coupon", "discount", "voucher"],
+      "responses": [
+        "You can apply a promo or coupon code in the **Checkout → Promo Code** box before payment. New customers can try `WELCOME10` for 10% off their first order (demo code). Only one coupon can be applied per order."
+      ],
+      "quick_replies": ["Payment methods", "Shipping info"]
+    },
+    {
+      "tag": "account_help",
+      "patterns": [
+        "forgot my password",
+        "reset password",
+        "cannot log in",
+        "login problem",
+        "update my email",
+        "change shipping address",
+        "delete my account",
+        "create account",
+        "locked out of account",
+        "update profile"
+      ],
+      "regex_rules": [
+        "\\b(password|login|log\\s+in|sign\\s+in|account|email|address|profile)\\b"
+      ],
+      "keywords": ["password", "login", "account", "profile", "sign"],
+      "responses": [
+        "For account help:\n- **Reset password:** Click *Forgot Password* on the Sign In page to receive a reset link.\n- **Update email or address:** Go to *Account Settings → Profile & Addresses*.\n- **Delete account:** Open *Account Settings → Privacy*.\nIf you're still locked out, share your registered email or connect with a human agent."
+      ],
+      "quick_replies": ["Contact agent", "Track my order"]
+    },
+    {
+      "tag": "business_hours",
+      "patterns": [
+        "what are your hours",
+        "when are you open",
+        "working hours",
+        "support hours",
+        "are you open on weekends",
+        "customer service timings",
+        "office hours"
+      ],
+      "regex_rules": [
+        "\\b(hours|timings|open|weekend|schedule)\\b"
+      ],
+      "keywords": ["hours", "timings", "open", "weekend"],
+      "responses": [
+        "I'm available **24/7**! Human support agents are available:\n- **Monday – Friday:** 8:00 AM – 9:00 PM\n- **Saturday – Sunday:** 10:00 AM – 6:00 PM\n- **Email:** support@shopease.example (replies within 1 business day)"
+      ],
+      "quick_replies": ["Contact agent", "Track my order"]
+    },
+    {
+      "tag": "human_agent",
+      "patterns": [
+        "talk to a human",
+        "speak to an agent",
+        "connect me to support",
+        "customer service representative",
+        "real person",
+        "live agent",
+        "call support",
+        "contact number",
+        "phone number",
+        "escalate my issue"
+      ],
+      "regex_rules": [
+        "\\b(human|agent|representative|real\\s+person|live\\s+chat|escalate|manager|supervisor|phone\\s+number|call\\s+support)\\b"
+      ],
+      "keywords": ["human", "agent", "representative", "escalate", "supervisor"],
+      "responses": [
+        "I can connect you to a live support agent! You can reach our team directly at:\n- **Live Chat:** Available Mon–Fri 8 AM–9 PM, Sat–Sun 10 AM–6 PM\n- **Email:** support@shopease.example\n- **Phone:** +1-800-555-0199 (demo)\nIf you share your email and a brief summary, I can prepare a support ticket for you."
+      ],
+      "quick_replies": ["Business hours", "Track my order", "Return policy"]
+    },
+    {
+      "tag": "product_inquiry",
+      "patterns": [
+        "is this product in stock",
+        "product warranty",
+        "do you have size guide",
+        "item specifications",
+        "when will it be restocked",
+        "availability of product",
+        "warranty coverage",
+        "authentic products"
+      ],
+      "regex_rules": [
+        "\\b(in\\s+stock|out\\s+of\\s+stock|restock|warranty|size\\s+guide|specs|specifications|availability)\\b"
+      ],
+      "keywords": ["stock", "restock", "warranty", "size", "specifications"],
+      "responses": [
+        "Product details, live stock status, and size guides are listed on each product page. Most electronics include a **1-year manufacturer warranty**. For out-of-stock items, click **Notify Me** on the product page to get an alert when restocked."
+      ],
+      "quick_replies": ["Shipping info", "Return policy", "Contact agent"]
+    },
+    {
+      "tag": "bot_identity",
+      "patterns": [
+        "who are you",
+        "what are you",
+        "are you a bot",
+        "what can you do",
+        "help me",
+        "list topics",
+        "capabilities",
+        "how does this chatbot work"
+      ],
+      "regex_rules": [
+        "\\b(who\\s+are\\s+you|are\\s+you\\s+(a\\s+)?(bot|robot|ai)|what\\s+can\\s+you\\s+do|help)\\b"
+      ],
+      "keywords": ["capabilities", "topics", "robot", "bot"],
+      "responses": [
+        "I'm the {company_name} Customer Service Chatbot, built with a **hybrid Rule-Based + NLP (TF-IDF Cosine Similarity)** pipeline.\nI can help with: **order tracking, shipping, delays, returns, refunds, cancellations, payments, promo codes, account issues, product warranty, business hours**, or connecting you to a **human agent**."
+      ],
+      "quick_replies": ["Track my order", "Shipping info", "Return policy", "Payment methods"]
+    }
+  ],
+  "fallback_responses": [
+    "I'm not quite sure I understood that. Could you rephrase your question? I can help with **orders, shipping, returns, refunds, cancellations, payments, promo codes, or account help**.",
+    "Sorry, I didn't catch that. Try asking something like *'Where is my order?'*, *'What is your return policy?'*, or say *'Talk to a human'* to reach a support agent."
+  ]
+}
